@@ -38,7 +38,7 @@ class DoublyLinkedList:
     def delete_value(self, value):
         current = self.head
         while current:
-            if current.data == value:
+            if current.value == value:
                 if current.prev:
                     current.prev.next = current.next
                 else:  # deleting head
@@ -53,7 +53,7 @@ class DoublyLinkedList:
         current = self.head
         index = 0
         while current:
-            if current.data == value:
+            if current.value == value:
                 return index
             current = current.next
             index += 1
@@ -63,6 +63,17 @@ class DoublyLinkedList:
         arr = []
         current = self.head
         while current:
-            arr.append(current.data)
+            arr.append(current.value)
             current = current.next
         return arr
+
+    def reverse(self):
+        current = self.head
+        new_head = None
+
+        while current:
+            current.prev, current.next = current.next, current.prev
+            new_head = current
+            current = current.prev
+
+        self.head = new_head

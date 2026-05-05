@@ -4,6 +4,7 @@ import sys
 from .stack_visualiser import stack_visualization
 from .queue_visualiser import queue_visualization
 from .bst_visualiser import bst_visualization
+from .linked_list_visualiser import linked_list_visualization
 
 import unittest
 from tests.test_stack import TestStack
@@ -29,7 +30,7 @@ def run(screen):
     menu_items = [
         "Stack Visualization (press enter)",
         "Queue Visualization (press enter)",
-        "Linked List Visualization (not implemented)",
+        "Linked List Visualization (press enter)",
         "BST Visualization (press enter)",
         "Back"
     ]
@@ -62,6 +63,8 @@ def run(screen):
                     elif choice == "Queue Visualization (press enter)":
                         # run_queue_tests_in_console()
                         queue_visualization(screen, font)
+                    elif choice == "Linked List Visualization (press enter)":
+                        linked_list_visualization(screen, font)
                     elif choice == "BST Visualization (press enter)":
                         bst_visualization(screen, font)
                     elif choice == "Back":

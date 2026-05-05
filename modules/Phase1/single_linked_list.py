@@ -1,6 +1,6 @@
 class Node:
     def __init__(self, data):
-        self.data = data
+        self.value = data
         self.next = None
 
 
@@ -31,7 +31,7 @@ class SinglyLinkedList:
     def search(self, val):
         current = self.head
         while current:
-            if current.data == val:
+            if current.value == val:
                 return True
             current = current.next
         return False
@@ -40,7 +40,7 @@ class SinglyLinkedList:
         current = self.head
         prev = None
         while current:
-            if current.data == val:
+            if current.value == val:
                 if prev:
                     prev.next = current.next
                 else:
@@ -54,6 +54,18 @@ class SinglyLinkedList:
         arr = []
         current = self.head
         while current:
-            arr.append(current.data)
+            arr.append(current.value)
             current = current.next
         return arr
+
+    def reverse(self):
+        prev = None
+        current = self.head
+
+        while current:
+            next_node = current.next
+            current.next = prev
+            prev = current
+            current = next_node
+
+        self.head = prev
