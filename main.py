@@ -1,11 +1,13 @@
 import pygame
 import sys
+import unittest
 
 pygame.init()
 
+from layout import draw_footer
+
 from modules.Phase1 import data_structures_visualiser
 from modules.Phase3 import puzzle_challenges_menu
-from layout import draw_footer
 
 WIDTH, HEIGHT = 800, 600
 FOOTER_HEIGHT = 40
@@ -49,6 +51,10 @@ def main_menu():
 
 
 def main():
+    if not run_auto_tests():
+        print("Some tests failed. Please check before running the app.")
+        return
+
     running = True
     current_module = None
 
@@ -91,6 +97,16 @@ def main():
 
     pygame.quit()
     sys.exit()
+
+
+def run_auto_tests():
+    loader = unittest.TestLoader()
+    suite = loader.discover("tests")
+
+    runner = unittest.TextTestRunner(verbosity=2)
+    result = runner.run(suite)
+
+    return result.wasSuccessful()
 
 
 if __name__ == "__main__":
