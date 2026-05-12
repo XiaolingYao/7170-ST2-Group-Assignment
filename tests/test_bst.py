@@ -33,9 +33,7 @@ class TestBST(unittest.TestCase):
 
     def test_benchmark(self):
         bst = BST()
-        # n = 10**6
-        # n = 10 ** 7
-        n = 10 ** 3
+        n = 10 ** 3 # keep the benchmark in smaller datasize to enable auto test when launching the app
         values = list(range(n))
         random.shuffle(values)
 
