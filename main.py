@@ -7,6 +7,13 @@ pygame.init()
 from layout import draw_footer
 
 from modules.Phase1 import data_structures_visualiser
+from modules.Phase2 import graph_visualiser
+# from modules.Phase2 import heap_visualiser
+# from modules.Phase2 import sorting_visualiser
+
+from modules.Phase2 import sorting_module
+from modules.Phase2 import heaps_module
+
 from modules.Phase3 import puzzle_challenges_menu
 
 WIDTH, HEIGHT = 800, 600
@@ -35,7 +42,7 @@ def main_menu():
     buttons = {
         'Data Structures': pygame.Rect(290, 100, 220, 50),
         'Sorting': pygame.Rect(290, 180, 220, 50),
-        'Graphs': pygame.Rect(290, 260, 220, 50),
+        'Graph': pygame.Rect(290, 260, 220, 50),
         'Heap': pygame.Rect(290, 340, 220, 50),
         'Puzzle Challenges': pygame.Rect(290, 420, 220, 50),
         'Exit': pygame.Rect(290, 500, 220, 50),
@@ -74,6 +81,12 @@ def main():
                                 running = False
                             elif name == "Data Structures":
                                 current_module = name
+                            elif name == "Sorting":
+                                current_module = name
+                            elif name == "Graph":
+                                current_module = name
+                            elif name == "Heap":
+                                current_module = name
                             elif name == "Puzzle Challenges":
                                 current_module = name
                             else:
@@ -84,7 +97,13 @@ def main():
             try:
                 if current_module == "Data Structures":
                     data_structures_visualiser.run(screen)
-                if current_module == "Puzzle Challenges":
+                elif current_module == "Sorting":
+                    sorting_module.SortingModule(screen).run()
+                elif current_module == "Graph":
+                    graph_visualiser.graph_visualization(screen, FONT)
+                elif current_module == "Heap":
+                    heaps_module.HeapModule(screen).run()
+                elif current_module == "Puzzle Challenges":
                     puzzle_challenges_menu.run(screen)
                 # add other modules here as needed
             except SystemExit:
