@@ -41,18 +41,20 @@ def queue_visualization(screen, font):
                 counter += 1
                 current_action = None
             elif current_action == 'Dequeue':
-                if queue:
+                if queue and not queue.is_empty():
                     animate_dequeue(screen, font, queue)
                     queue.dequeue()
                 current_action = None
 
         draw_queue(screen, font, queue)
+
+        draw_footer(screen, "Visualiser for Queue")
         pygame.display.flip()
         clock.tick(30)
 
 
 def draw_queue(screen, font, queue):
-    screen.fill((50, 50, 50))
+    screen.fill((240, 240, 240))
     for i, val in enumerate(queue._data):
         rect = pygame.Rect(START_X, BASE_Y - i * (BLOCK_HEIGHT + 5), BLOCK_WIDTH, BLOCK_HEIGHT)
         pygame.draw.rect(screen, (100, 150, 250), rect)
@@ -64,16 +66,15 @@ def draw_queue(screen, font, queue):
         'Enqueue': pygame.Rect(100, 20, 100, 40),
         'Dequeue': pygame.Rect(300, 20, 100, 40)}
     for text, rect in buttons.items():
-        pygame.draw.rect(screen, (100, 100, 100), rect)
-        pygame.draw.rect(screen, (255, 255, 255), rect, 2)
+        pygame.draw.rect(screen, (21, 35, 74), rect, border_radius=6)
+        pygame.draw.rect(screen, (0, 0, 0), rect, 1, border_radius=6)
         text = font.render(text, True, (255, 255, 255))
         text_rect = text.get_rect(center=rect.center)
         screen.blit(text, text_rect)
-    info_text = font.render("ESC: Return to menu", True, (200, 200, 200))
+
+    info_text = font.render("ESC: Return to menu", True, (120, 120, 120))
     screen.blit(info_text, (550, 20))
 
-    draw_footer(screen, "Visualiser for Queue")
-    pygame.display.flip()
     return buttons
 
 
@@ -94,6 +95,7 @@ def animate_enqueue(screen, font, value, queue):
         text_rect = text.get_rect(center=rect.center)
         screen.blit(text, text_rect)
 
+        draw_footer(screen, "Visualiser for Queue")
         pygame.display.flip()
 
         y += 8
@@ -102,6 +104,9 @@ def animate_enqueue(screen, font, value, queue):
 
 def animate_dequeue(screen, font, queue):
     if not queue:
+        return
+
+    if queue.is_empty():
         return
 
     value = queue.peek()
@@ -113,7 +118,7 @@ def animate_dequeue(screen, font, queue):
                 pygame.quit()
                 sys.exit()
 
-        screen.fill((50, 50, 50))
+        screen.fill((240, 240, 240))
         for i, val in enumerate(list(queue._data)[1:], start=1):
             rect = pygame.Rect(START_X, BASE_Y - i * (BLOCK_HEIGHT + 5), BLOCK_WIDTH, BLOCK_HEIGHT)
             pygame.draw.rect(screen, (100, 150, 250), rect)
@@ -125,12 +130,12 @@ def animate_dequeue(screen, font, queue):
             'Enqueue': pygame.Rect(100, 20, 100, 40),
             'Dequeue': pygame.Rect(300, 20, 100, 40)}
         for text, rect in buttons.items():
-            pygame.draw.rect(screen, (100, 100, 100), rect)
-            pygame.draw.rect(screen, (255, 255, 255), rect, 2)
+            pygame.draw.rect(screen, (21, 35, 74), rect, border_radius=6)
+            pygame.draw.rect(screen, (0, 0, 0), rect, 1, border_radius=6)
             text = font.render(text, True, (255, 255, 255))
             text_rect = text.get_rect(center=rect.center)
             screen.blit(text, text_rect)
-        info_text = font.render("ESC: Return to menu", True, (200, 200, 200))
+        info_text = font.render("ESC: Return to menu", True, (120, 120, 120))
         screen.blit(info_text, (550, 20))
 
         # The moving block
@@ -140,6 +145,7 @@ def animate_dequeue(screen, font, queue):
         text_rect = text.get_rect(center=moving_rect.center)
         screen.blit(text, text_rect)
 
+        draw_footer(screen, "Visualiser for Queue")
         pygame.display.flip()
 
         y += 8

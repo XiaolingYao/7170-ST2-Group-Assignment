@@ -90,6 +90,7 @@ def bst_visualization(screen, font):
             if node in nodes_pos:
                 draw_node(screen, font, *nodes_pos[node], node.value, highlight=highlight_type)
 
+            draw_footer(screen, "Visualiser for Binary Search Tree")
             pygame.display.flip()
             time.sleep(0.5)
             highlight_idx += 1
@@ -151,8 +152,8 @@ def draw_buttons(screen, font, input_value):
     }
 
     colors = {
-        'Insert':  (90, 110, 140),
-        'Delete': (90, 110, 140),
+        'Insert':  (21, 35, 74),
+        'Delete': (21, 35, 74),
         'In Order': (255, 150, 150),
         'Pre Order': (150, 255, 150),
         'Post Order': (150, 150, 255)
@@ -168,7 +169,7 @@ def draw_buttons(screen, font, input_value):
     traversal_text = font.render("Traversal:", True, (50, 80, 80))
     screen.blit(traversal_text, (50, 120))
 
-    info_text = font.render("ESC: Return to menu", True, (100, 100, 100))
+    info_text = font.render("ESC: Return to menu", True, (120, 120, 120))
     screen.blit(info_text, (550, 20))
 
     return buttons
