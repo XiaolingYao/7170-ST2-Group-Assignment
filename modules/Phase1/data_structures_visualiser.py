@@ -43,10 +43,8 @@ def run(screen):
                 elif event.key == pygame.K_RETURN:
                     choice = menu_items[selected]
                     if choice == "Stack Visualization (press enter)":
-                        # run_stack_tests_in_console()
                         stack_visualization(screen, font)
                     elif choice == "Queue Visualization (press enter)":
-                        # run_queue_tests_in_console()
                         queue_visualization(screen, font)
                     elif choice == "Linked List Visualization (press enter)":
                         linked_list_visualization(screen, font)

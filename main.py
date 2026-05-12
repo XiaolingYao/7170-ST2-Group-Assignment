@@ -4,6 +4,7 @@ import sys
 pygame.init()
 
 from modules.Phase1 import data_structures_visualiser
+from modules.Phase3 import puzzle_challenges_menu
 
 WIDTH, HEIGHT = 800, 600
 screen = pygame.display.set_mode((WIDTH, HEIGHT))
@@ -28,10 +29,12 @@ def main_menu():
     draw_text("Algorithm Explorer", (WIDTH // 2, 50), title = True)
 
     buttons = {
-        'Data Structures': pygame.Rect(300, 150, 200, 50),
-        'Sorting': pygame.Rect(300, 230, 200, 50),
-        'Graphs': pygame.Rect(300, 310, 200, 50),
-        'Exit': pygame.Rect(300, 390, 200, 50),
+        'Data Structures': pygame.Rect(290, 100, 220, 50),
+        'Sorting': pygame.Rect(290, 180, 220, 50),
+        'Graphs': pygame.Rect(290, 260, 220, 50),
+        'Heap': pygame.Rect(290, 340, 220, 50),
+        'Puzzle Challenges': pygame.Rect(290, 420, 220, 50),
+        'Exit': pygame.Rect(290, 500, 220, 50),
     }
 
     for text, rect in buttons.items():
@@ -62,6 +65,8 @@ def main():
                                 running = False
                             elif name == "Data Structures":
                                 current_module = name
+                            elif name == "Puzzle Challenges":
+                                current_module = name
                             else:
                                 # Future modules here
                                 pass
@@ -70,6 +75,8 @@ def main():
             try:
                 if current_module == "Data Structures":
                     data_structures_visualiser.run(screen)
+                if current_module == "Puzzle Challenges":
+                    puzzle_challenges_menu.run(screen)
                 # add other modules here as needed
             except SystemExit:
                 running = False
