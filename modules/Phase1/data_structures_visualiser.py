@@ -6,23 +6,8 @@ from .queue_visualiser import queue_visualization
 from .bst_visualiser import bst_visualization
 from .linked_list_visualiser import linked_list_visualization
 
-import unittest
-from tests.test_stack import TestStack
-from tests.test_queue import TestQueue
-
 WIDTH, HEIGHT = 800, 600
 clock = pygame.time.Clock()
-
-# def run_stack_tests_in_console():
-#     suite = unittest.TestLoader().loadTestsFromTestCase(TestStack)
-#     runner = unittest.TextTestRunner(verbosity=2)
-#     runner.run(suite)
-
-
-# def run_queue_tests_in_console():
-#     suite = unittest.TestLoader().loadTestsFromTestCase(TestQueue)
-#     runner = unittest.TextTestRunner(verbosity=2)
-#     runner.run(suite)
 
 def run(screen):
     font = pygame.font.SysFont(None, 28)
