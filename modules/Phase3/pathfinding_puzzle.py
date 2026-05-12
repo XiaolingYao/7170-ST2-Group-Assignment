@@ -2,6 +2,8 @@ import time
 import pygame
 import sys
 
+from layout import draw_footer
+
 WIDTH, HEIGHT = 800, 600
 clock = pygame.time.Clock()
 
@@ -21,6 +23,8 @@ def pathfinding_puzzle(screen, font):
                     running = False
 
         buttons = draw_buttons(screen, font)
+
+        draw_footer(screen, "Puzzle Game - Pathfinding Puzzle")
         pygame.display.flip()
         clock.tick(60)
 

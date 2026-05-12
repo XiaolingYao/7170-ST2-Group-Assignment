@@ -4,6 +4,7 @@ import sys
 from .event_queue_simulator import event_queue_simulator
 from .pathfinding_puzzle import pathfinding_puzzle
 from .dynamic_programming_puzzle import dynamic_programming_puzzle
+from layout import draw_footer
 
 WIDTH, HEIGHT = 800, 600
 clock = pygame.time.Clock()
@@ -27,6 +28,7 @@ def run(screen):
             text = font.render(item, True, color)
             screen.blit(text, (100, 100 + i * 40))
 
+        draw_footer(screen, "Puzzle Challenges Menu")
         pygame.display.flip()
 
         for event in pygame.event.get():
@@ -41,7 +43,7 @@ def run(screen):
                 elif event.key == pygame.K_RETURN:
                     choice = menu_items[selected]
                     if choice == "Pathfinding Puzzle (press enter)":
-                        event_queue_simulator(screen, font)
+                        pathfinding_puzzle(screen, font)
                     elif choice == "Event Queue Simulator (press enter)":
                         event_queue_simulator(screen, font)
                     elif choice == "Dynamic Programming Puzzle (press enter)":

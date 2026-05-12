@@ -5,6 +5,7 @@ from .stack_visualiser import stack_visualization
 from .queue_visualiser import queue_visualization
 from .bst_visualiser import bst_visualization
 from .linked_list_visualiser import linked_list_visualization
+from layout import draw_footer
 
 WIDTH, HEIGHT = 800, 600
 clock = pygame.time.Clock()
@@ -29,6 +30,7 @@ def run(screen):
             text = font.render(item, True, color)
             screen.blit(text, (100, 100 + i * 40))
 
+        draw_footer(screen, "Data Structures Menu")
         pygame.display.flip()
 
         for event in pygame.event.get():

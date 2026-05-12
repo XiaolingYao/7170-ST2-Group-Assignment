@@ -4,6 +4,7 @@ import sys
 
 from modules.Phase1.single_linked_list import SinglyLinkedList
 from modules.Phase1.double_linked_list import DoublyLinkedList
+from layout import draw_footer
 
 WIDTH, HEIGHT = 800, 600
 clock = pygame.time.Clock()
@@ -110,6 +111,7 @@ def linked_list_visualization(screen, font):
 
         draw_linked_list(screen, font, linked_list, is_single)
         draw_hint(screen, font, hint_message)
+        draw_footer(screen, "Visualiser for Double/Single Linked List")
         pygame.display.flip()
         clock.tick(60)
 

@@ -3,6 +3,7 @@ import pygame
 import sys
 
 from modules.Phase1.bst import BST
+from layout import draw_footer
 
 WIDTH, HEIGHT = 800, 600
 clock = pygame.time.Clock()
@@ -95,6 +96,7 @@ def bst_visualization(screen, font):
             if highlight_idx >= len(traversal_nodes):
                 highlight_done = True
 
+        draw_footer(screen, "Visualiser for Binary Search Tree")
         pygame.display.flip()
         clock.tick(60)
 

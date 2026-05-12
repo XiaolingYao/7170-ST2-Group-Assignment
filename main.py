@@ -5,9 +5,11 @@ pygame.init()
 
 from modules.Phase1 import data_structures_visualiser
 from modules.Phase3 import puzzle_challenges_menu
+from layout import draw_footer
 
 WIDTH, HEIGHT = 800, 600
-screen = pygame.display.set_mode((WIDTH, HEIGHT))
+FOOTER_HEIGHT = 40
+screen = pygame.display.set_mode((WIDTH, HEIGHT + FOOTER_HEIGHT))
 pygame.display.set_caption("Algorithm Explorer")
 
 FONT = pygame.font.SysFont(None, 32)
@@ -41,6 +43,7 @@ def main_menu():
         pygame.draw.rect(screen, (150, 150, 200), rect)
         draw_text(text, rect.center)
 
+    draw_footer(screen, "Main Menu")
     pygame.display.flip()
     return buttons
 

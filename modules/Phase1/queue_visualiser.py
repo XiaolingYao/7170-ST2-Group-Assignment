@@ -2,6 +2,7 @@ import pygame
 import sys
 
 from modules.Phase1.queue import Queue
+from layout import draw_footer
 
 WIDTH, HEIGHT = 800, 600
 clock = pygame.time.Clock()
@@ -71,6 +72,7 @@ def draw_queue(screen, font, queue):
     info_text = font.render("ESC: Return to menu", True, (200, 200, 200))
     screen.blit(info_text, (550, 20))
 
+    draw_footer(screen, "Visualiser for Queue")
     pygame.display.flip()
     return buttons
 
