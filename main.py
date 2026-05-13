@@ -9,11 +9,8 @@ from layout import draw_footer
 from modules.Phase1 import data_structures_visualiser
 from modules.Phase2 import graph_visualiser
 from modules.Phase2.heap_visualiser import heap_visualization
-
-# from modules.Phase2 import sorting_visualiser
-
-from modules.Phase2 import sorting_module
-from modules.Phase2 import heaps_module
+from modules.Phase2.graph_visualiser import graph_visualization
+from modules.Phase2.sorting_visualiser import sorting_visualization
 
 from modules.Phase3 import puzzle_challenges_menu
 
@@ -99,9 +96,9 @@ def main():
                 if current_module == "Data Structures":
                     data_structures_visualiser.run(screen)
                 elif current_module == "Sorting":
-                    sorting_module.SortingModule(screen).run()
+                    sorting_visualization(screen, FONT)
                 elif current_module == "Graph":
-                    graph_visualiser.graph_visualization(screen, FONT)
+                    graph_visualization(screen, FONT)
                 elif current_module == "Heap":
                     heap_visualization(screen, FONT)
                 elif current_module == "Puzzle Challenges":

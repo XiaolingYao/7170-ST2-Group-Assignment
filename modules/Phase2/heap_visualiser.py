@@ -43,7 +43,8 @@ def heap_visualization(screen, font):
                     if rect.collidepoint(pos):
 
                         if name == "Insert Random":
-                            heap.insert(heap.generate_random_event())
+                            key, value = heap.generate_random_event()
+                            heap.insert(key, value)
 
                         elif name == "Extract-min":
                             heap.extract_min()
