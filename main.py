@@ -8,7 +8,8 @@ from layout import draw_footer
 
 from modules.Phase1 import data_structures_visualiser
 from modules.Phase2 import graph_visualiser
-# from modules.Phase2 import heap_visualiser
+from modules.Phase2.heap_visualiser import heap_visualization
+
 # from modules.Phase2 import sorting_visualiser
 
 from modules.Phase2 import sorting_module
@@ -102,7 +103,7 @@ def main():
                 elif current_module == "Graph":
                     graph_visualiser.graph_visualization(screen, FONT)
                 elif current_module == "Heap":
-                    heaps_module.HeapModule(screen).run()
+                    heap_visualization(screen, FONT)
                 elif current_module == "Puzzle Challenges":
                     puzzle_challenges_menu.run(screen)
                 # add other modules here as needed
