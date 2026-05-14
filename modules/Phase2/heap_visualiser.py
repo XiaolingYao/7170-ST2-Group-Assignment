@@ -3,21 +3,35 @@ import sys
 import math
 from .heap import Heap
 from layout import draw_footer
+import random
 
 WIDTH, HEIGHT = 800, 600
 clock = pygame.time.Clock()
 NODE_RADIUS = 20
 
-def heap_visualization(screen, font):
 
+def generate_random_event():
+    days = [
+        (1, "Monday"),
+        (2, "Tuesday"),
+        (3, "Wednesday"),
+        (4, "Thursday"),
+        (5, "Friday"),
+        (6, "Saturday"),
+        (7, "Sunday")
+    ]
+    return random.choice(days)
+
+def heap_visualization(screen, font):
+    font = pygame.font.SysFont(None, 24)
     heap = Heap()
 
     buttons = {
-        "Insert Random": pygame.Rect(10, 500, 150, 40),
-        "Extract-min": pygame.Rect(170, 500, 150, 40),
-        "Reset": pygame.Rect(330, 500, 150, 40),
-        "Start Simulation": pygame.Rect(490, 500, 150, 40),
-        "Stop Simulation": pygame.Rect(650, 500, 150, 40)
+        "Insert Random": pygame.Rect(10, 450, 150, 40),
+        "Extract-min": pygame.Rect(170, 450, 150, 40),
+        "Reset": pygame.Rect(330, 450, 150, 40),
+        "Start Simulation": pygame.Rect(490, 450, 150, 40),
+        "Stop Simulation": pygame.Rect(650, 450, 150, 40)
     }
 
     simulation_running = False
@@ -43,7 +57,7 @@ def heap_visualization(screen, font):
                     if rect.collidepoint(pos):
 
                         if name == "Insert Random":
-                            key, value = heap.generate_random_event()
+                            key, value = generate_random_event()
                             heap.insert(key, value)
 
                         elif name == "Extract-min":
@@ -75,8 +89,6 @@ def heap_visualization(screen, font):
         pygame.display.flip()
         clock.tick(30)
 
-
-
 def draw_buttons(screen, font, buttons):
     for text, rect in buttons.items():
         pygame.draw.rect(screen, (134, 240, 236), rect)
@@ -84,11 +96,9 @@ def draw_buttons(screen, font, buttons):
         label = font.render(text, True, (0, 0, 0))
         screen.blit(label, (rect.x + 10, rect.y + 10))
 
-
 def draw_ui_text(screen, font):
     label = font.render("ESC: Return to menu", True, (8, 143, 161))
     screen.blit(label, (WIDTH - label.get_width() - 10, 60))
-
 
 def draw_event_info(screen, font, heap):
     y = HEIGHT - 90
@@ -100,7 +110,6 @@ def draw_event_info(screen, font, heap):
     if heap.processing_event:
         text = font.render(f"Processing: {heap.processing_event}", True, (200, 0, 0))
         screen.blit(text, (10, y + 25))
-
 
 def draw_heap(screen, font, heap_list):
     if not heap_list:
@@ -127,15 +136,20 @@ def draw_heap(screen, font, heap_list):
         if right < len(heap_list):
             pygame.draw.line(screen, (0, 0, 0), node_positions[i], node_positions[right], 2)
 
-    # Draw nodes
-    for i, val in enumerate(heap_list):
+    # Draw nodes and labels
+    for i, (priority, label) in enumerate(heap_list):
+        x, y = node_positions[i]
+
         pygame.draw.circle(screen, (100, 200, 250), node_positions[i], NODE_RADIUS)
         pygame.draw.circle(screen, (0, 0, 0), node_positions[i], NODE_RADIUS, 2)
 
-        priority = val[0]
         text = font.render(str(priority), True, (0, 0, 0))
         text_rect = text.get_rect(center=node_positions[i])
         screen.blit(text, text_rect)
+
+        lbl_text = font.render(str(label), True, (0, 0, 0))
+        lbl_rect = lbl_text.get_rect(center=(x, y + NODE_RADIUS + 15))
+        screen.blit(lbl_text, lbl_rect)
 
 
 def draw_array(screen, font, heap_list):
@@ -143,8 +157,8 @@ def draw_array(screen, font, heap_list):
         return
 
     start_x = 10
-    y = HEIGHT - 50
-    margin = 15
+    y = HEIGHT - 70
+    margin = 10
 
     for i, val in enumerate(heap_list):
         text = font.render(str(val), True, (0, 0, 0))

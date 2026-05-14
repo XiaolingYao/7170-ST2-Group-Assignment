@@ -54,20 +54,6 @@ class Heap:
             else:
                 break
 
-
-    def generate_random_event(self):
-        days = [
-            (1, "Monday"),
-            (2, "Tuesday"),
-            (3, "Wednesday"),
-            (4, "Thursday"),
-            (5, "Friday"),
-            (6, "Saturday"),
-            (7, "Sunday")
-        ]
-        return random.choice(days)
-
-
     def peek(self):
         return self.heap[0] if self.heap else None
 

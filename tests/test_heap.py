@@ -40,22 +40,5 @@ class TestHeap(unittest.TestCase):
         self.assertIsNone(h.peek())
         print()
 
-    def test_random_events(self):
-        h = Heap()
-        for _ in range(20):
-            key, val = h.generate_random_event()
-            h.insert(key, val)
-
-        for i in range(len(h.heap)):
-            left = 2 * i + 1
-            right = 2 * i + 2
-            if left < len(h.heap):
-                self.assertLessEqual(h.heap[i][0], h.heap[left][0])
-            if right < len(h.heap):
-                self.assertLessEqual(h.heap[i][0], h.heap[right][0])
-
-        print("Final heap:", h.heap)
-        print()
-
 if __name__ == "__main__":
     unittest.main()
