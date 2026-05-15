@@ -109,7 +109,7 @@ def draw_event_info(screen, font, heap):
 
     if heap.processing_event:
         text = font.render(f"Processing: {heap.processing_event}", True, (200, 0, 0))
-        screen.blit(text, (10, y + 25))
+        screen.blit(text, (10, y + 55))
 
 def draw_heap(screen, font, heap_list):
     if not heap_list:
