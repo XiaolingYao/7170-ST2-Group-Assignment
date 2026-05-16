@@ -1,27 +1,28 @@
 import pygame
 import sys
-import heapq
 import random
+
 from layout import draw_footer
+from modules.Phase2.heap import Heap
 
 WIDTH, HEIGHT = 800, 600
 clock = pygame.time.Clock()
 
 
-def add_event(event_queue, event_name, priority, scheduled_time):
-    # Heap stores events by priority first, then time.
-    # Lower priority number means the event is more urgent.
-    heapq.heappush(event_queue, (priority, scheduled_time, event_name))
+def add_event(event_heap, event_name, priority, scheduled_time):
+    # Reuses the Heap class from Phase 2.
+    # Key is priority and time, so lower priority is processed first.
+    # If priority is the same, earlier time is processed first.
+    time_number = int(scheduled_time.replace(":", ""))
+    event_heap.insert((priority, time_number), (scheduled_time, event_name))
 
 
-def process_event(event_queue):
-    if len(event_queue) == 0:
-        return None
-    return heapq.heappop(event_queue)
+def process_event(event_heap):
+    return event_heap.extract_min()
 
 
 def event_queue_simulator(screen, font):
-    event_queue = []
+    event_heap = Heap()
     processed_event = None
     event_counter = 0
 
@@ -38,7 +39,7 @@ def event_queue_simulator(screen, font):
     while running:
         screen.fill((240, 240, 240))
 
-        title = font.render("Event Queue Simulator - Heap Priority Queue", True, (0, 0, 0))
+        title = font.render("Event Queue Simulator - Reusing Phase 2 Heap", True, (0, 0, 0))
         screen.blit(title, (40, 25))
 
         esc_text = font.render("ESC: Return to menu", True, (100, 100, 100))
@@ -51,16 +52,17 @@ def event_queue_simulator(screen, font):
             text = font.render(label, True, (255, 255, 255))
             screen.blit(text, text.get_rect(center=rect.center))
 
-        queue_title = font.render("Scheduled Events (priority + time):", True, (0, 0, 0))
+        queue_title = font.render("Scheduled Events using Phase 2 Heap:", True, (0, 0, 0))
         screen.blit(queue_title, (40, 140))
 
-        if len(event_queue) == 0:
+        if len(event_heap.heap) == 0:
             empty_text = font.render("No events in queue.", True, (120, 120, 120))
             screen.blit(empty_text, (40, 180))
         else:
-            # Heap is shown in sorted order so it is easy to understand visually.
-            for i, event_item in enumerate(sorted(event_queue)[:7]):
-                priority, scheduled_time, event_name = event_item
+            for i, item in enumerate(sorted(event_heap.heap)[:7]):
+                key, value = item
+                priority, time_number = key
+                scheduled_time, event_name = value
 
                 box = pygame.Rect(40, 180 + i * 45, 450, 35)
                 pygame.draw.rect(screen, (180, 220, 255), box)
@@ -74,7 +76,7 @@ def event_queue_simulator(screen, font):
                 screen.blit(event_text, (50, 188 + i * 45))
 
         explanation = [
-            "This simulator uses a heap priority queue.",
+            "This simulator reuses the Phase 2 Heap class.",
             "Events are scheduled using priority and time.",
             "Lower priority numbers are processed first.",
             "If priority is same, earlier time is processed first."
@@ -85,7 +87,10 @@ def event_queue_simulator(screen, font):
             screen.blit(line_text, (510, 160 + i * 35))
 
         if processed_event is not None:
-            priority, scheduled_time, event_name = processed_event
+            key, value = processed_event
+            priority, time_number = key
+            scheduled_time, event_name = value
+
             processed_text = font.render(
                 f"Last processed: Priority {priority} | Time {scheduled_time} | {event_name}",
                 True,
@@ -117,20 +122,18 @@ def event_queue_simulator(screen, font):
                             event_name = random.choice(event_names)
                             priority = random.randint(1, 5)
 
-                            # Simple simulated schedule time.
-                            # Each new event is scheduled 5 minutes after the previous one.
                             hour = 10 + (event_counter // 12)
                             minute = (event_counter * 5) % 60
                             scheduled_time = f"{hour:02d}:{minute:02d}"
 
-                            add_event(event_queue, event_name, priority, scheduled_time)
+                            add_event(event_heap, event_name, priority, scheduled_time)
 
                         elif label == "Process Event":
-                            processed_event = process_event(event_queue)
+                            processed_event = process_event(event_heap)
 
                         elif label == "Reset":
-                            event_queue = []
+                            event_heap = Heap()
                             processed_event = None
                             event_counter = 0
 
-        clock.tick(60)  
+        clock.tick(60) 
