@@ -52,13 +52,24 @@ def reconstruct_path(dp, grid):
             break
 
     path.append((0, 0))
+    path.reverse()
     return path
+
+
+def has_valid_path_after_change(grid, row, col):
+    # Temporarily toggle the clicked cell and check if at least one path remains.
+    temp_grid = [r[:] for r in grid]
+    temp_grid[row][col] = 0 if temp_grid[row][col] == 1 else 1
+
+    dp, total_paths = count_paths(temp_grid)
+    return total_paths > 0
 
 
 def dynamic_programming_puzzle(screen, font):
     grid = [[0 for _ in range(COLS)] for _ in range(ROWS)]
     total_paths = 0
     highlighted_path = []
+    message = "Click cells to add/remove obstacles"
 
     buttons = {
         "Count Paths": pygame.Rect(520, 120, 180, 40),
@@ -73,7 +84,7 @@ def dynamic_programming_puzzle(screen, font):
         title = font.render("Dynamic Programming Grid Puzzle", True, (0, 0, 0))
         screen.blit(title, (60, 40))
 
-        instruction = font.render("Click cells to add/remove obstacles", True, (80, 80, 80))
+        instruction = font.render(message, True, (80, 80, 80))
         screen.blit(instruction, (60, 520))
 
         esc = font.render("ESC: Return to menu", True, (100, 100, 100))
@@ -112,10 +123,16 @@ def dynamic_programming_puzzle(screen, font):
                             dp, total_paths = count_paths(grid)
                             highlighted_path = reconstruct_path(dp, grid)
 
+                            if total_paths == 0:
+                                message = "No valid path. Remove some obstacles."
+                            else:
+                                message = "Path counted and reconstructed successfully."
+
                         elif name == "Reset":
                             grid = [[0 for _ in range(COLS)] for _ in range(ROWS)]
                             total_paths = 0
                             highlighted_path = []
+                            message = "Click cells to add/remove obstacles"
 
                 clicked = get_clicked_cell(pos)
 
@@ -123,9 +140,13 @@ def dynamic_programming_puzzle(screen, font):
                     row, col = clicked
 
                     if (row, col) != (0, 0) and (row, col) != (ROWS - 1, COLS - 1):
-                        grid[row][col] = 0 if grid[row][col] == 1 else 1
-                        total_paths = 0
-                        highlighted_path = []
+                        if has_valid_path_after_change(grid, row, col):
+                            grid[row][col] = 0 if grid[row][col] == 1 else 1
+                            total_paths = 0
+                            highlighted_path = []
+                            message = "Click cells to add/remove obstacles"
+                        else:
+                            message = "Obstacle not added: at least one path must remain."
 
         clock.tick(60)
 

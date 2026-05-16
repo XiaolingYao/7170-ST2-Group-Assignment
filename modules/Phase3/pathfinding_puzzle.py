@@ -44,7 +44,10 @@ def find_path(grid, start, end):
         return [], []
 
     distance, path = result
-    visited_order = graph.bfs(start)
+
+    # Only highlight the final shortest path.
+    # This avoids showing unrelated BFS traversal nodes.
+    visited_order = path
 
     return path, visited_order
 
@@ -100,7 +103,8 @@ def pathfinding_puzzle(screen, font):
                             path, visited = find_path(grid, start, end)
 
                             if path:
-                                message = f"Shortest path found. Path length: {len(path)}"
+                                # Path length means number of moves/edges, not number of cells.
+                                message = f"Shortest path found. Path length: {len(path) - 1}"
                             else:
                                 message = "No path found. Try removing some obstacles."
 

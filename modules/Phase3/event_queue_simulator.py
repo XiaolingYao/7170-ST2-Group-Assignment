@@ -11,8 +11,8 @@ clock = pygame.time.Clock()
 
 def add_event(event_heap, event_name, priority, scheduled_time):
     # Reuses the Heap class from Phase 2.
-    # Key is priority and time, so lower priority is processed first.
-    # If priority is the same, earlier time is processed first.
+    # Key uses priority first and time second.
+    # Lower priority number is processed first.
     time_number = int(scheduled_time.replace(":", ""))
     event_heap.insert((priority, time_number), (scheduled_time, event_name))
 
@@ -26,12 +26,15 @@ def event_queue_simulator(screen, font):
     processed_event = None
     event_counter = 0
 
+    small_font = pygame.font.SysFont(None, 23)
+    title_font = pygame.font.SysFont(None, 28)
+
     event_names = ["Email", "Meeting", "Task", "Phone Call", "Reminder", "Security Alert"]
 
     buttons = {
-        "Add Event": pygame.Rect(40, 70, 170, 40),
-        "Process Event": pygame.Rect(230, 70, 190, 40),
-        "Reset": pygame.Rect(440, 70, 150, 40),
+        "Add Event": pygame.Rect(40, 70, 160, 40),
+        "Process Event": pygame.Rect(215, 70, 180, 40),
+        "Reset": pygame.Rect(410, 70, 130, 40),
     }
 
     running = True
@@ -39,59 +42,63 @@ def event_queue_simulator(screen, font):
     while running:
         screen.fill((240, 240, 240))
 
-        title = font.render("Event Queue Simulator - Reusing Phase 2 Heap", True, (0, 0, 0))
+        title = title_font.render("Event Queue Simulator - Phase 2 Heap", True, (0, 0, 0))
         screen.blit(title, (40, 25))
 
-        esc_text = font.render("ESC: Return to menu", True, (100, 100, 100))
-        screen.blit(esc_text, (560, 25))
+        esc_text = small_font.render("ESC: Return to menu", True, (100, 100, 100))
+        screen.blit(esc_text, (610, 28))
 
         for label, rect in buttons.items():
             pygame.draw.rect(screen, (21, 35, 74), rect, border_radius=6)
             pygame.draw.rect(screen, (255, 255, 255), rect, 2, border_radius=6)
 
-            text = font.render(label, True, (255, 255, 255))
+            text = small_font.render(label, True, (255, 255, 255))
             screen.blit(text, text.get_rect(center=rect.center))
 
-        queue_title = font.render("Scheduled Events using Phase 2 Heap:", True, (0, 0, 0))
-        screen.blit(queue_title, (40, 140))
+        queue_title = small_font.render("Scheduled Events using Phase 2 Heap:", True, (0, 0, 0))
+        screen.blit(queue_title, (40, 135))
 
         if len(event_heap.heap) == 0:
-            empty_text = font.render("No events in queue.", True, (120, 120, 120))
-            screen.blit(empty_text, (40, 180))
+            empty_text = small_font.render("No events in queue.", True, (120, 120, 120))
+            screen.blit(empty_text, (40, 175))
         else:
             for i, item in enumerate(sorted(event_heap.heap)[:7]):
                 key, value = item
                 priority, time_number = key
                 scheduled_time, event_name = value
 
-                box = pygame.Rect(40, 180 + i * 45, 450, 35)
+                box = pygame.Rect(40, 175 + i * 42, 435, 32)
                 pygame.draw.rect(screen, (180, 220, 255), box)
                 pygame.draw.rect(screen, (0, 0, 0), box, 1)
 
-                event_text = font.render(
+                event_text = small_font.render(
                     f"Priority {priority} | Time {scheduled_time} | {event_name}",
                     True,
                     (0, 0, 0)
                 )
-                screen.blit(event_text, (50, 188 + i * 45))
+                screen.blit(event_text, (50, 183 + i * 42))
+
+        explanation_title = small_font.render("How it works:", True, (0, 0, 0))
+        screen.blit(explanation_title, (500, 135))
 
         explanation = [
-            "This simulator reuses the Phase 2 Heap class.",
-            "Events are scheduled using priority and time.",
-            "Lower priority numbers are processed first.",
-            "If priority is same, earlier time is processed first."
+            "Uses Phase 2 Heap class.",
+            "Events have priority and time.",
+            "Lower priority is processed first.",
+            "Same priority: earlier time first.",
+            "Process Event removes heap root."
         ]
 
         for i, line in enumerate(explanation):
-            line_text = font.render(line, True, (60, 60, 60))
-            screen.blit(line_text, (510, 160 + i * 35))
+            line_text = small_font.render(line, True, (60, 60, 60))
+            screen.blit(line_text, (500, 170 + i * 28))
 
         if processed_event is not None:
             key, value = processed_event
             priority, time_number = key
             scheduled_time, event_name = value
 
-            processed_text = font.render(
+            processed_text = small_font.render(
                 f"Last processed: Priority {priority} | Time {scheduled_time} | {event_name}",
                 True,
                 (180, 0, 0)
