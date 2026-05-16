@@ -143,4 +143,4 @@ def event_queue_simulator(screen, font):
                             processed_event = None
                             event_counter = 0
 
-        clock.tick(60) 
+        clock.tick(60)  
