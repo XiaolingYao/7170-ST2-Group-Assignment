@@ -22,10 +22,11 @@ class TestPhase3(unittest.TestCase):
         print("Path Length:", len(path))
 
     def test_dynamic_programming(self):
-        grid_size = 10
-        total_paths = count_paths(grid_size)
+        grid = [[0 for _ in range(10)] for _ in range(10)]
 
-        self.assertTrue(total_paths > 0)
+        dp, total_paths = count_paths(grid)
+
+        self.assertGreater(total_paths, 0)
 
         print("Dynamic Programming Test Passed")
         print("Total Paths:", total_paths)
