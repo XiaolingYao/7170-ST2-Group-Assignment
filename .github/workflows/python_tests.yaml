@@ -17,7 +17,7 @@ jobs:
       - name: Install dependencies
         run: |
           python -m pip install --upgrade pip
-          # No additional packages needed for testing
+          pip install pygame
 
       - name: Run all unit tests
         run: |
