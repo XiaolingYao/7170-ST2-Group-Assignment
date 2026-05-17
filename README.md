@@ -14,19 +14,19 @@ Algorithm Explorer is an interactive PyGame application designed to demonstrate 
 
 ## The application consists of three phases
 
-### Phase 1 – Data Structures
+### Phase 1 – Data Structures - Grey
 - Stack
 - Queue
 - Singly Linked List
 - Doubly Linked List
 - Binary Search Tree (BST)
 
-### Phase 2 – Algorithm Visualisation
+### Phase 2 – Algorithm Visualisation - Purple
 - Sorting Algorithms
 - Graph Traversal
 - Heap Visualisation
 
-### Phase 3 – Puzzle Challenges
+### Phase 3 – Puzzle Challenges - Blue
 - Pathfinding Puzzle
 - Event Queue Simulator
 - Dynamic Programming Grid Puzzle
@@ -44,3 +44,23 @@ project_root/
 ├── tests/
 ├── .github/workflows/
 └── .gitignore
+
+## Requirements
+
+- Python 3.12
+- PyGame
+
+Install dependencies:
+
+```bash
+pip install pygame
+
+## Testing
+
+Unit tests are located in the `tests` folder.
+
+GitHub Actions CI is configured to automatically run unit tests on:
+- Push
+- Pull Request
+
+The application also automatically runs tests for all modules when first launched.
