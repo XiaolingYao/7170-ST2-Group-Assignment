@@ -44,6 +44,7 @@ project_root/
 ├── tests/
 ├── .github/workflows/
 └── .gitignore
+```
 
 ## Requirements
 
@@ -54,6 +55,7 @@ Install dependencies:
 
 ```bash
 pip install pygame
+```
 
 ## Testing
 
