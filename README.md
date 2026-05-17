@@ -35,6 +35,7 @@ Algorithm Explorer is an interactive PyGame application designed to demonstrate 
 
 ```text
 project_root/
+├── ST2_Group Assignment Report.pdf
 ├── main.py
 ├── layout.py
 ├── modules/
