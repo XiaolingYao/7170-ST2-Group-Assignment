@@ -1,5 +1,6 @@
 import pygame
 import random
+import sys
 from .sorting import SortingAlgorithms
 from layout import draw_footer
 
@@ -15,7 +16,7 @@ def sorting_visualization(screen, font):
 
     selected_algorithm = None
     sort_running = False
-
+    new_arr = True
     descriptions = {
         "Bubble": "Bubble sort compares adjacent elements and swaps them if needed.",
         "Selection": "Selection sort finds the smallest element and swaps it into place.",
@@ -46,9 +47,10 @@ def sorting_visualization(screen, font):
 
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
-                return
+                pygame.quit()
+                sys.exit()
             if event.type == pygame.KEYDOWN and event.key == pygame.K_ESCAPE:
-                return
+                running = False
             if event.type == pygame.MOUSEBUTTONDOWN:
                 pos = event.pos
                 for name, rect in buttons.items():
@@ -56,10 +58,14 @@ def sorting_visualization(screen, font):
                         if name in ["Bubble", "Selection", "Merge"]:
                             selected_algorithm = name
                         elif name == "Start":
-                            sort_running = True
+                            if not sort_running:
+                                if not new_arr:
+                                    array = [random.randint(10, 350) for _ in range(array_size)]
+                                sort_running = True
                         elif name == "Reset":
                             array = [random.randint(10, 350) for _ in range(array_size)]
                             sort_running = False
+                            new_arr = True
 
         if sort_running and selected_algorithm:
             if selected_algorithm == "Bubble":
@@ -70,6 +76,7 @@ def sorting_visualization(screen, font):
                 animate_merge_sort(screen, font, array, buttons, descriptions, selected_algorithm, bar_width)
 
             sort_running = False
+            new_arr = False
 
         clock.tick(60)
 
@@ -95,11 +102,7 @@ def draw_array(screen, array, bar_width, highlights=None):
             if i in highlights.get("swap", []):
                 color = (100, 255, 100)
 
-        pygame.draw.rect(
-            screen,
-            color,
-            (x_offset + i * bar_width, HEIGHT - val, bar_width - 2, val)
-        )
+        pygame.draw.rect(screen, color, (x_offset + i * bar_width, HEIGHT - val, bar_width - 2, val))
 
 
 def draw_buttons(screen, font, buttons):
@@ -126,81 +129,29 @@ def draw_ui_text(screen, font):
     label = font.render("ESC: Return to menu", True, (25, 209, 203))
     screen.blit(label, (WIDTH - label.get_width() - 10, 60))
 
-
 def animate_bubble_sort(screen, font, array, bar_width, buttons, descriptions, selected_algorithm):
-    n = len(array)
-    for i in range(n):
-        for j in range(0, n - i - 1):
-            draw_array(screen, array, bar_width, {"compare": [j, j + 1]})
-            draw_footer(screen, "Sorting Visualiser")
-            pygame.display.flip()
-
-            redraw_sort_screen(screen, font, array, bar_width, buttons, descriptions, selected_algorithm,
-                               {"compare": [j, j + 1]})
+    for state, highlights in SortingAlgorithms.bubble_sort_steps(array):
+        array[:] = state
+        redraw_sort_screen(screen, font, array, bar_width, buttons, descriptions, selected_algorithm, highlights)
+        if highlights and "compare" in highlights:
+            pygame.time.wait(40)
+        elif highlights and "swap" in highlights:
             pygame.time.wait(40)
 
-            if array[j] > array[j + 1]:
-                array[j], array[j + 1] = array[j + 1], array[j]
-
-                redraw_sort_screen(screen, font, array, bar_width, buttons, descriptions, selected_algorithm,
-                                   {"swap": [j, j + 1]})
-                pygame.time.wait(40)
 
 def animate_selection_sort(screen, font, array, buttons, descriptions, selected_algorithm, bar_width):
-    n = len(array)
-    for i in range(n):
-        min_idx = i
-        for j in range(i + 1, n):
-
-            redraw_sort_screen(screen, font, array, bar_width, buttons, descriptions, selected_algorithm,
-                               {"compare": [j]})
+    for state, highlights in SortingAlgorithms.selection_sort_steps(array):
+        array[:] = state
+        redraw_sort_screen(screen, font, array, bar_width, buttons, descriptions, selected_algorithm, highlights)
+        if highlights and "compare" in highlights:
             pygame.time.wait(40)
-
-            if array[j] < array[min_idx]:
-                min_idx = j
-
-        array[i], array[min_idx] = array[min_idx], array[i]
-
-        redraw_sort_screen(screen, font, array, bar_width, buttons, descriptions, selected_algorithm,
-                           {"swap": [i]})
-        pygame.time.wait(80)
-
-def merge_sort_steps(arr):
-    a = arr[:]
-    n = len(a)
-    width = 1
-
-    while width < n:
-        for i in range(0, n, 2 * width):
-            left = a[i:i + width]
-            right = a[i + width:i + 2 * width]
-
-            merged = []
-            i1 = i2 = 0
-
-            while i1 < len(left) and i2 < len(right):
-                if left[i1] <= right[i2]:
-                    merged.append(left[i1])
-                    i1 += 1
-                else:
-                    merged.append(right[i2])
-                    i2 += 1
-
-            merged.extend(left[i1:])
-            merged.extend(right[i2:])
-
-            a[i:i + len(merged)] = merged
-
-            yield a[:]
-
-        width *= 2
-
-    yield a[:]
+        elif highlights and "swap" in highlights:
+            pygame.time.wait(80)
 
 
 def animate_merge_sort(screen, font, array, buttons, descriptions, selected_algorithm, bar_width):
-    for state in merge_sort_steps(array):
+    for state, highlights in SortingAlgorithms.merge_sort_steps(array):
         array[:] = state
-        redraw_sort_screen(screen, font, array, bar_width, buttons, descriptions, selected_algorithm)
+        redraw_sort_screen(screen, font, array, bar_width, buttons, descriptions, selected_algorithm, highlights)
         pygame.time.wait(100)
 

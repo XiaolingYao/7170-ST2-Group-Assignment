@@ -79,10 +79,13 @@ def dynamic_programming_puzzle(screen, font):
     running = True
 
     while running:
-        screen.fill((240, 240, 240))
+        screen.fill((211, 234, 237))
 
         title = font.render("Dynamic Programming Grid Puzzle", True, (0, 0, 0))
         screen.blit(title, (60, 40))
+
+        subtitle = font.render("Only right and down moves are allowed.", True, (80, 80, 80))
+        screen.blit(subtitle, (60, 70))
 
         instruction = font.render(message, True, (80, 80, 80))
         screen.blit(instruction, (60, 520))

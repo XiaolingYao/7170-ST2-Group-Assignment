@@ -72,7 +72,7 @@ def pathfinding_puzzle(screen, font):
     running = True
 
     while running:
-        screen.fill((240, 240, 240))
+        screen.fill((211, 234, 237))
 
         draw_grid(screen, grid, start, end, path, visited)
         draw_buttons(screen, font, buttons, mode)

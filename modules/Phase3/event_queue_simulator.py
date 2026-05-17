@@ -40,7 +40,7 @@ def event_queue_simulator(screen, font):
     running = True
 
     while running:
-        screen.fill((240, 240, 240))
+        screen.fill((211, 234, 237))
 
         title = title_font.render("Event Queue Simulator - Phase 2 Heap", True, (0, 0, 0))
         screen.blit(title, (40, 25))

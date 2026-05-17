@@ -22,7 +22,7 @@ def run(screen):
     running = True
 
     while running:
-        screen.fill((220, 220, 220))
+        screen.fill((211, 234, 237))
         for i, item in enumerate(menu_items):
             color = (255, 0, 0) if i == selected else (0, 0, 0)
             text = font.render(item, True, color)
