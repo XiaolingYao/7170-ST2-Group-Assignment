@@ -7,7 +7,6 @@ pygame.init()
 from layout import draw_footer
 
 from modules.Phase1 import data_structures_visualiser
-from modules.Phase2 import graph_visualiser
 from modules.Phase2.heap_visualiser import heap_visualization
 from modules.Phase2.graph_visualiser import graph_visualization
 from modules.Phase2.sorting_visualiser import sorting_visualization

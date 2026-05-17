@@ -11,27 +11,20 @@ NODE_RADIUS = 20
 
 
 def generate_random_event():
-    days = [
-        (1, "Monday"),
-        (2, "Tuesday"),
-        (3, "Wednesday"),
-        (4, "Thursday"),
-        (5, "Friday"),
-        (6, "Saturday"),
-        (7, "Sunday")
-    ]
-    return random.choice(days)
+    keys = [1, 2, 3, 4, 5, 6, 7]
+    date = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"]
+    return (random.choice(keys), random.choice(date))
 
 def heap_visualization(screen, font):
     font = pygame.font.SysFont(None, 24)
     heap = Heap()
 
     buttons = {
-        "Insert Random": pygame.Rect(10, 450, 150, 40),
-        "Extract-min": pygame.Rect(170, 450, 150, 40),
-        "Reset": pygame.Rect(330, 450, 150, 40),
-        "Start Simulation": pygame.Rect(490, 450, 150, 40),
-        "Stop Simulation": pygame.Rect(650, 450, 150, 40)
+        "Insert Random": pygame.Rect(10, 450, 140, 40),
+        "Extract-min": pygame.Rect(170, 450, 140, 40),
+        "Reset": pygame.Rect(330, 450, 140, 40),
+        "Start Simulation": pygame.Rect(490, 450, 140, 40),
+        "Stop Simulation": pygame.Rect(650, 450, 140, 40)
     }
 
     simulation_running = False
@@ -161,16 +154,12 @@ def draw_array(screen, font, heap_list):
     margin = 10
 
     for i, val in enumerate(heap_list):
-        text = font.render(str(val), True, (0, 0, 0))
-        text_width = text.get_width()
-
-        box_width = text_width + 20
+        text = font.render(str(val[0]) + "-" + val[1][:3], True, (0, 0, 0))
+        box_width = 80
         box_height = 30
-
         x = start_x + i * (box_width + margin)
 
         pygame.draw.rect(screen, (250, 171, 225), (x, y, box_width, box_height))
         pygame.draw.rect(screen, (0, 0, 0), (x, y, box_width, box_height), 2)
-
         text_rect = text.get_rect(center=(x + box_width // 2, y + box_height // 2))
         screen.blit(text, text_rect)
